@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil de Usuario | ALtera</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #dde2f5, #ffffff);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 40px;
+    }
+    .perfil {
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      box-shadow: 0 0 10px rgba(195, 177, 177, 0.4);
+    }
+    input, select {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #f76b15;
+      color: white;
+      cursor: pointer;
+    }
+    h2, h3 {
+      margin-top: 0;
+    }
+    .foto {
+      width: 100px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    .mensaje {
+      color: #00ff99;
+    }
+  </style>
+</head>
+<body>
+  <div class="perfil">
+    <h2>Perfil de {{ usuario }}</h2>
+    <img src="{{ url_for('static', filename='img/' + data['foto']) }}" alt="Foto de perfil" class="foto">
+    
+    {% if mensaje %}
+      <p class="mensaje">{{ mensaje }}</p>
+    {% endif %}
+    
+    <form method="POST">
+      <label>Correo electrónico</label>
+      <input type="email" name="correo" value="{{ data['correo'] }}">
+
+      <label>Modelo AR asignado</label>
+      <select name="modelo_ar">
+        <option value="modelo_rosa.glb" {% if data['modelo_ar']=='modelo_rosa.glb' %}selected{% endif %}>Modelo Rosa</option>
+        <option value="modelo_negro.glb" {% if data['modelo_ar']=='modelo_negro.glb' %}selected{% endif %}>Modelo Negro</option>
+        <option value="modelo_azul.glb" {% if data['modelo_ar']=='modelo_azul.glb' %}selected{% endif %}>Modelo Azul</option>
+      </select>
+
+      <button type="submit">Guardar cambios</button>
+    </form>
+
+    <h3>Historial</h3>
+    <p><b>Compras:</b> {{ data['compras']|join(', ') }}</p>
+    <p><b>Escaneos:</b> {{ data['escaneos']|join(', ') }}</p>
+
+    <a href="{{ url_for('home') }}" style="color:#f76b15;">← Volver al inicio</a>
+  </div>
+</body>
+</html>

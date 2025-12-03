@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ALTERA | Inicio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #f2f4f7, #f2f4f7);
+      color: #111827;
+      text-align: center;
+      padding-top: 80px;
+    }
+    a {
+      color: #f76b15;
+      text-decoration: none;
+      border: 1px solid #f76b15;
+      padding: 8px 16px;
+      border-radius: 5px;
+    }
+    a:hover {
+      background-color: #f76b15;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  {% if usuario %}
+    <h1>Bienvenido, {{ usuario }} </h1>
+    <p>Tu sesión está activa.</p>
+    <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+  {% else %}
+    <h1>Bienvenido a ALTERA</h1>
+    <p>Inicia sesión para acceder a tu perfil y experiencias RA.</p>
+    <a href="{{ url_for('login') }}">Iniciar sesión</a>
+  {% endif %}
+</body>
+</html>
